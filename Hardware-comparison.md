@@ -1,6 +1,12 @@
-**Help a small TV server keep up.** This fork includes optional settings that put more video work onto the chip's dedicated video hardware. In our HDR test, the same low-power Intel PC kept up with five simultaneous streams where stock Tunarr fell behind. A separate test at normal playback speed also used much less CPU time.
+## More from your hardware. Better Tunarr for everyone.
 
-The measured gains were **61.1% more video processed per second** with five HDR streams and **73.1% less CPU work** in the separate three-stream playback test. This is the kind of optimization we are pursuing: make better use of the hardware already in a small TV server.
+We spend our time making Tunarr do more with the hardware you already own, especially small, low-power PCs. We cut unnecessary video-processing work, make better use of built-in hardware, and put those improvements through everyday viewing.
+
+Our goal is to get useful patches upstream so these improvements become part of Tunarr itself. This fork is where we develop, test, and use that work while helping it move upstream.
+
+## What that work has delivered
+
+Our hardware options delivered **61.1% more video processed per second** with five HDR streams and **73.1% less CPU work** in a separate three-stream playback test. The same Intel PC kept up with five simultaneous HDR streams where stock Tunarr fell behind.
 
 These options are worth considering if HDR video conversion is stretching your Intel TV server. There is a picture tradeoff: the optional HDR conversion looked darker in our reference scene. The same options reduced maximum SDR throughput, so leave them off if that tradeoff does not suit your viewing. The default fork performed close to stock.
 
