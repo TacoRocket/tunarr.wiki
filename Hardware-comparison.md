@@ -1,8 +1,10 @@
-Measured October 27, 2026, on an **Intel Core i3-1220P**. Stock Tunarr 2026.10.4 versus the public `2026.10.4-fork.1` container.
+**Help a small TV server keep up.** This fork includes optional settings that put more video work onto the chip's dedicated video hardware. In our HDR test, the same low-power Intel PC kept up with five simultaneous streams where stock Tunarr fell behind. A separate test at normal playback speed also used much less CPU time.
 
-**The optional hardware path processed HDR video 61.1% faster in our five-stream test. In a separate three-stream test at normal playback speed, it used 73.1% less FFmpeg CPU time.** More of the processing moved from the general render engine to dedicated video hardware.
+The measured gains were **61.1% more video processed per second** with five HDR streams and **73.1% less CPU work** in the separate three-stream playback test. This is the kind of optimization we are pursuing: make better use of the hardware already in a small TV server.
 
-These gains require the options below. The default fork performed close to stock. The optional HDR conversion produced a darker picture in our reference scene, and the same hardware options reduced maximum SDR throughput.
+These options are worth considering if HDR video conversion is stretching your Intel TV server. There is a picture tradeoff: the optional HDR conversion looked darker in our reference scene. The same options reduced maximum SDR throughput, so leave them off if that tradeoff does not suit your viewing. The default fork performed close to stock.
+
+Measured October 27, 2026, on an **Intel Core i3-1220P**. Stock Tunarr 2026.10.4 versus the public `2026.10.4-fork.1` container. The [upstream documentation](https://tunarr.com/) covers general Tunarr usage; this page explains the fork's optional hardware changes.
 
 ## Throughput: how much video can it process?
 
@@ -17,7 +19,7 @@ Five simultaneous copies of the same clip, allowed to run as fast as possible. R
 
 **1× means keeping up with playback.** Stock fell behind with five copies of this HDR excerpt; the optional path kept up, with about 5% margin. That is a result for this clip, not a five-channel guarantee. Speed measures video processed per second, not bytes transferred.
 
-## CPU and GPU work at normal playback speed
+## How hard does the PC work during playback?
 
 We also limited three HDR streams to normal playback speed so both versions could deliver the same service. Each processed 45 seconds of video, with 1,080 frames per stream.
 
